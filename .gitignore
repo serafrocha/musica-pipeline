@@ -2,3 +2,6 @@ data/
 .env
 .venv/
 __pycache__/
+.vscode/
+*.session.sql
+*.kate-swp
