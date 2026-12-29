@@ -1,5 +1,7 @@
 # Comandos do dia a dia
 
+Conceitos (Python, SQL, JSON, HTTP) ficam no `COLA.md`.
+
 ## Começar a trabalhar
 ```bash
 cd ~/musica-pipeline
@@ -13,6 +15,8 @@ Se der "Connection refused", o Postgres ainda está ligando: espere uns segundos
 ```bash
 docker exec -it musica-pg psql -U musica -d musica
 ```
+Uma consulta rápida sem entrar: `docker exec -it musica-pg psql -U musica -d musica -c "SELECT ...;"`
+
 Dentro do psql: `\dn` lista os schemas, `\dt raw.*` lista as tabelas da raw, `\dv staging.*` as views da staging, `\q` sai.
 
 No SQLTools/DBeaver: host `localhost`, porta `5433`, banco e usuário `musica`, senha do `.env`.
@@ -21,6 +25,9 @@ No SQLTools/DBeaver: host `localhost`, porta `5433`, banco e usuário `musica`, 
 ```bash
 python ingestion/load_takeout.py data/raw/watch-history.json      # carrega o Takeout na raw
 docker exec -i musica-pg psql -U musica -d musica < sql/02_staging.sql   # recria a staging
+docker exec -i musica-pg psql -U musica -d musica < sql/03_raw_musicbrainz.sql   # cria a tabela raw do MusicBrainz
+python ingestion/buscar_artistas.py                                     # busca os artistas na API (pula quem já foi buscado)
+docker exec -i musica-pg psql -U musica -d musica < sql/04_staging_musicbrainz.sql   # recria a view do melhor candidato
 ```
 
 ## Salvar no GitHub
