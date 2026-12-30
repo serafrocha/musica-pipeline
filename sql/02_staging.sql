@@ -5,5 +5,11 @@ SELECT
     REGEXP_REPLACE(title, '^Watched ', '') AS musica,
     REGEXP_REPLACE(channel_name, ' - Topic$', '') AS artista,
     split_part(title_url, 'v=', 2) as video_id,
-    channel_name LIKE '% - Topic' AS canal_oficial
+    channel_name LIKE '% - Topic' AS canal_oficial,
+    -- tira o último parêntese com remaster/mix (mesma gravação, outro áudio);
+    -- takes, versões acústicas e demos continuam separados
+    REGEXP_REPLACE(
+        REGEXP_REPLACE(title, '^Watched ', ''),
+        '\s*\([^)]*(remaster|mix)[^)]*\)$', '', 'i'
+    ) AS musica_limpa
 FROM raw.youtube_music_history;

@@ -12,4 +12,5 @@ FROM
     staging.musicbrainz_artistas a
 WHERE
     candidato ->> 'id' = a.mbid
+    AND m.artista_busca = a.artista_busca
     AND (tags ->> 'count')::int >= 1;

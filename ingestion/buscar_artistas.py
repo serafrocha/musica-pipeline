@@ -57,6 +57,6 @@ with conectar() as conn:
                     print(f"A busca do artista '{nome}' falhou: {resposta.status_code}. Tentativa {tentativa + 1}/5.")
                     print(resposta.text[:200])
                     time.sleep(5 * (tentativa + 1))   
-            time.sleep(1.1)  
+            time.sleep(2)  
             if resposta.status_code != 200:
                 print(f"Desisti de {nome} após 5 tentativas.")               
