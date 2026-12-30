@@ -9,4 +9,17 @@ SELECT
     artista, mbid, pais, tipo, ano_inicio
 FROM dist_artists a
 LEFT JOIN staging.musicbrainz_artistas mb
-    ON a.artista = mb.artista_busca 
+    ON a.artista = mb.artista_busca; 
+
+DROP TABLE IF EXISTS marts.dim_musica;
+CREATE TABLE marts.dim_musica AS
+WITH dist_songs AS (
+    SELECT DISTINCT COALESCE(artista, '(desconhecido)') AS artista, musica_limpa as musica FROM staging.youtube_music_plays
+)
+
+SELECT
+    ROW_NUMBER() OVER (ORDER BY artista, musica) AS musica_id,
+    musica, artista
+FROM dist_songs c
+
+
