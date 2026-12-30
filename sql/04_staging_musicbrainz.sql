@@ -6,10 +6,17 @@ WITH candidatos_ranqueados AS (
     artista_busca, 
     candidato ->> 'name' as nome, 
     (candidato ->> 'score')::int  as score, 
-    candidato ->> 'country' as pais, 
+    candidato ->> 'country' as pais,
+    LEFT(candidato -> 'life-span' ->> 'begin', 4)::int as ano_inicio,
     ROW_NUMBER() OVER (PARTITION BY artista_busca ORDER BY (candidato ->> 'score')::int DESC) AS posicao
     FROM raw.musicbrainz_artist_search m, jsonb_array_elements(m.resposta -> 'artists') AS candidato
 )
 
-SELECT mbid, artista_busca, nome, score, pais from candidatos_ranqueados
+SELECT mbid, artista_busca, nome, score, pais, ano_inicio from candidatos_ranqueados
 WHERE posicao = 1
+
+
+
+
+
+    
