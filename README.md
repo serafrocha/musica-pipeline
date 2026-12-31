@@ -2,7 +2,7 @@
 
 Pipeline de dados com o meu próprio histórico do YouTube Music: ingestão do Google Takeout, enriquecimento com a API do MusicBrainz e um modelo dimensional (esquema estrela) no PostgreSQL para responder perguntas sobre o que eu ouço.
 
-Projeto de estudo de engenharia de dados, feito do zero: Python, SQL, Docker e Git.
+Fiz este projeto para estudar engenharia de dados, usando Python, SQL, Docker e Git.
 
 ## Perguntas que o projeto responde
 
@@ -151,7 +151,7 @@ Somando os Beatles com as carreiras solo de George, Paul e John, são 5.334 play
 | 2025 | 12.289 | Elliott Smith |
 | 2026 | 13.482 | Built To Spill |
 
-O buraco em 2024 é real: nesse ano eu usava outro serviço de streaming, e o histórico dele não entra aqui.
+Em 2024 quase não há dados porque nesse ano eu usava outro serviço de streaming, cujo histórico não entra aqui.
 
 ### Quando eu ouço
 
@@ -248,7 +248,7 @@ O histórico é um dado pessoal. A pasta `data/` e o `.env` estão no `.gitignor
 
 - Padronizar a caixa dos nomes de artista ("THE KINKS" e "The Kinks" viriam do mesmo artista).
 - Normalizar as tags (por exemplo, "singer/songwriter" e "singer-songwriter" são a mesma) e filtrar as que não são gênero.
-- `dim_tempo` com todos os dias do calendário, não só os dias com reprodução.
+- `dim_tempo` com todos os dias do calendário, incluindo os dias sem reprodução.
 - Ano de lançamento de cada música (busca de gravações no MusicBrainz).
 - dbt com testes automáticos, agendamento e um dashboard.
 
